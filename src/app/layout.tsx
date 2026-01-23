@@ -5,7 +5,8 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata = {
   title: "CICCE - Educación en Salud de Excelencia",
-  description: "Centro de Investigación, Capacitación y Consultoría en Enfermería",
+  description:
+    "Centro de Investigación, Capacitación y Consultoría en Enfermería",
 };
 
 export default function RootLayout({

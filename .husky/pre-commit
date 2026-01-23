@@ -1,4 +1,9 @@
-#!/usr/bin/env sh
-. "$(dirname -- "$0")/_/husky.sh"
+echo "🔨 Running build verification before commit..."
+pnpm build
 
-pnpm lint-staged
+if [ $? -eq 0 ]; then
+  echo "✅ Build successful! Proceeding with commit..."
+else
+  echo "❌ Build failed! Please fix the errors before committing."
+  exit 1
+fi

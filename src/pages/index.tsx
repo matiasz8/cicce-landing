@@ -8,6 +8,8 @@ import {
   Phone,
   Mail,
   MapPin,
+  Menu,
+  X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,8 +21,11 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
+import { useState } from "react";
 
 export default function HomePage() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
@@ -66,15 +71,96 @@ export default function HomePage() {
             </a>
           </nav>
 
-          <div className="flex items-center space-x-4">
-            <Button variant="ghost" size="sm">
-              <a href="#inicio">Iniciar Sesión</a>
-            </Button>
-            <Button size="sm" className="bg-blue-600 hover:bg-blue-700">
-              <a href="#inscripcion">Inscribirse</a>
-            </Button>
+          <div className="hidden md:flex items-center space-x-4">
+            <Link href="#inicio">
+              <Button variant="ghost" size="sm">
+                Iniciar Sesión
+              </Button>
+            </Link>
+            <Link href="#inscripcion">
+              <Button size="sm" className="bg-blue-600 hover:bg-blue-700">
+                Inscribirse
+              </Button>
+            </Link>
           </div>
+
+          {/* Mobile menu button */}
+          <button
+            className="md:hidden p-2"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle menu"
+          >
+            {mobileMenuOpen ? (
+              <X className="h-6 w-6 text-gray-600" />
+            ) : (
+              <Menu className="h-6 w-6 text-gray-600" />
+            )}
+          </button>
         </div>
+
+        {/* Mobile menu */}
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t bg-white">
+            <nav className="container py-4 flex flex-col space-y-4">
+              <a
+                href="#inicio"
+                className="text-gray-600 hover:text-blue-600 transition-colors py-2"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Inicio
+              </a>
+              <a
+                href="#programas"
+                className="text-gray-600 hover:text-blue-600 transition-colors py-2"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Programas
+              </a>
+              <a
+                href="#nosotros"
+                className="text-gray-600 hover:text-blue-600 transition-colors py-2"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Nosotros
+              </a>
+              <a
+                href="#testimonios"
+                className="text-gray-600 hover:text-blue-600 transition-colors py-2"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Testimonios
+              </a>
+              <a
+                href="#contacto"
+                className="text-gray-600 hover:text-blue-600 transition-colors py-2"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Contacto
+              </a>
+              <div className="pt-4 border-t space-y-2">
+                <Link href="#inicio">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="w-full"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    Iniciar Sesión
+                  </Button>
+                </Link>
+                <Link href="#inscripcion">
+                  <Button
+                    size="sm"
+                    className="w-full bg-blue-600 hover:bg-blue-700"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    Inscribirse
+                  </Button>
+                </Link>
+              </div>
+            </nav>
+          </div>
+        )}
       </header>
 
       {/* Hero Section */}
@@ -634,21 +720,33 @@ export default function HomePage() {
               <CardContent className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-700">
+                    <label
+                      htmlFor="nombre"
+                      className="text-sm font-medium text-gray-700"
+                    >
                       Nombre
                     </label>
                     <input
+                      id="nombre"
+                      name="nombre"
                       type="text"
+                      required
                       className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                       placeholder="Tu nombre"
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-700">
+                    <label
+                      htmlFor="apellido"
+                      className="text-sm font-medium text-gray-700"
+                    >
                       Apellido
                     </label>
                     <input
+                      id="apellido"
+                      name="apellido"
                       type="text"
+                      required
                       className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                       placeholder="Tu apellido"
                     />
@@ -656,40 +754,67 @@ export default function HomePage() {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-gray-700">
+                  <label
+                    htmlFor="email"
+                    className="text-sm font-medium text-gray-700"
+                  >
                     Email
                   </label>
                   <input
+                    id="email"
+                    name="email"
                     type="email"
+                    required
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                     placeholder="tu@email.com"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-gray-700">
+                  <label
+                    htmlFor="programa"
+                    className="text-sm font-medium text-gray-700"
+                  >
                     Programa de Interés
                   </label>
-                  <select className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <option>Selecciona un programa</option>
-                    <option>Enfermería Laboral</option>
-                    <option disabled>Capacitación en Diagnósticos</option>
-                    <option disabled>Investigación Clínica</option>
+                  <select
+                    id="programa"
+                    name="programa"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  >
+                    <option value="">Selecciona un programa</option>
+                    <option value="enfermeria-laboral">
+                      Enfermería Laboral
+                    </option>
+                    <option value="diagnosticos" disabled>
+                      Capacitación en Diagnósticos
+                    </option>
+                    <option value="investigacion" disabled>
+                      Investigación Clínica
+                    </option>
                   </select>
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-gray-700">
+                  <label
+                    htmlFor="mensaje"
+                    className="text-sm font-medium text-gray-700"
+                  >
                     Mensaje
                   </label>
                   <textarea
+                    id="mensaje"
+                    name="mensaje"
                     rows={4}
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                     placeholder="Cuéntanos sobre tus objetivos profesionales..."
                   />
                 </div>
 
-                <Button className="w-full bg-blue-600 hover:bg-blue-700">
+                <Button
+                  type="submit"
+                  className="w-full bg-blue-600 hover:bg-blue-700"
+                >
                   Enviar Solicitud
                 </Button>
               </CardContent>

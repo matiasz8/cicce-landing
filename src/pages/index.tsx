@@ -21,15 +21,40 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
+import Head from "next/head";
 import { useState } from "react";
 
 export default function HomePage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Header */}
-      <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
+    <>
+      <Head>
+        <title>CICCE - Centro de Capacitación en Ciencias de la Salud</title>
+        <meta
+          name="description"
+          content="CICCE es tu centro de referencia para la capacitación continua en ciencias de la salud. Programas de enfermería laboral, diagnósticos e investigación clínica."
+        />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="keywords" content="capacitación salud, enfermería laboral, educación médica, cursos salud, CICCE" />
+        
+        {/* Open Graph */}
+        <meta property="og:title" content="CICCE - Centro de Capacitación en Ciencias de la Salud" />
+        <meta property="og:description" content="Programas de educación continua para profesionales de la salud. Modalidad híbrida y virtual." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://cicce.edu" />
+        
+        {/* Twitter Card */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="CICCE - Centro de Capacitación en Ciencias de la Salud" />
+        <meta name="twitter:description" content="Programas de educación continua para profesionales de la salud" />
+        
+        <link rel="icon" href="/favicon.ico" />
+      </Head>
+      
+      <div className="min-h-screen bg-white">
+        {/* Header */}
+        <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
         <div className="container flex h-16 items-center justify-between">
           <div className="flex items-center space-x-2">
             <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-green-600 rounded-lg flex items-center justify-center">
@@ -519,7 +544,7 @@ export default function HomePage() {
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Link href="#contacto">
                     <Button size="lg" className="bg-blue-600 hover:bg-blue-700">
-                      Incribirse Ahora
+                      Inscribirse Ahora
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                   </Link>
@@ -845,6 +870,7 @@ export default function HomePage() {
           </div>
         </div>
       </footer>
-    </div>
+      </div>
+    </>
   );
 }
